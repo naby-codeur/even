@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galerie photos et vidéos de nos événements. Découvrez nos réalisations événementielles au Sénégal.">
+    <title>Galerie - EventPro | Sénégal</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--color-bg);
+            border: 2px solid var(--color-gray-light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-weight: 600;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-text">Event<span class="logo-accent">Pro</span></span>
+                    </a>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="events.html">Événements</a></li>
+                    <li><a href="gallery.html" class="active">Galerie</a></li>
+                    <li><a href="testimonials.html">Témoignages</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header section-padding" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: white; padding-top: 120px;">
+        <div class="container">
+            <h1 data-aos="fade-up">Galerie</h1>
+            <p data-aos="fade-up" data-aos-delay="200" style="font-size: 1.25rem; opacity: 0.9;">Découvrez nos réalisations en images</p>
+        </div>
+    </section>
+
+    <!-- Gallery Filter -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="gallery-filter" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="corporate">Corporate</button>
+                <button class="filter-btn" data-filter="wedding">Mariages</button>
+                <button class="filter-btn" data-filter="cultural">Culturel</button>
+                <button class="filter-btn" data-filter="private">Privé</button>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Corporate Images -->
+                <div class="gallery-item" data-category="corporate" data-aos="fade-up" data-aos-delay="100">
+                    <a href="https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200" data-lightbox="gallery" data-title="Événement Corporate">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600" alt="Corporate" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="gallery-item" data-category="corporate" data-aos="fade-up" data-aos-delay="150">
+                    <a href="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200" data-lightbox="gallery" data-title="Séminaire d'entreprise">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600" alt="Séminaire" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="gallery-item" data-category="corporate" data-aos="fade-up" data-aos-delay="200">
+                    <a href="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200" data-lightbox="gallery" data-title="Conférence">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600" alt="Conférence" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Wedding Images -->
+                <div class="gallery-item" data-category="wedding" data-aos="fade-up" data-aos-delay="250">
+                    <a href="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200" data-lightbox="gallery" data-title="Mariage élégant">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600" alt="Mariage" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="gallery-item" data-category="wedding" data-aos="fade-up" data-aos-delay="300">
+                    <a href="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1200" data-lightbox="gallery" data-title="Cérémonie de mariage">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600" alt="Mariage" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="gallery-item" data-category="wedding" data-aos="fade-up" data-aos-delay="350">
+                    <a href="https://images.unsplash.com/photo-1519741497674-611481863552?w=1200" data-lightbox="gallery" data-title="Réception de mariage">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Mariage" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Cultural Images -->
+                <div class="gallery-item" data-category="cultural" data-aos="fade-up" data-aos-delay="400">
+                    <a href="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1200" data-lightbox="gallery" data-title="Festival de musique">
+                        <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600" alt="Festival" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="gallery-item" data-category="cultural" data-aos="fade-up" data-aos-delay="450">
+                    <a href="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200" data-lightbox="gallery" data-title="Exposition d'art">
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600" alt="Exposition" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="gallery-item" data-category="cultural" data-aos="fade-up" data-aos-delay="500">
+                    <a href="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200" data-lightbox="gallery" data-title="Spectacle culturel">
+                        <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600" alt="Spectacle" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Private Images -->
+                <div class="gallery-item" data-category="private" data-aos="fade-up" data-aos-delay="550">
+                    <a href="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200" data-lightbox="gallery" data-title="Anniversaire">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600" alt="Anniversaire" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="gallery-item" data-category="private" data-aos="fade-up" data-aos-delay="600">
+                    <a href="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1200" data-lightbox="gallery" data-title="Soirée privée">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600" alt="Soirée" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="gallery-item" data-category="private" data-aos="fade-up" data-aos-delay="650">
+                    <a href="https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200" data-lightbox="gallery" data-title="Événement privé">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600" alt="Événement" loading="lazy">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section-padding">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2>Créons votre événement inoubliable</h2>
+                <p>Contactez-nous pour discuter de votre projet</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary btn-large">Demander un devis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>EventPro</h3>
+                    <p>Votre partenaire premium pour l'organisation d'événements exceptionnels au Sénégal.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">À propos</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="events.html">Événements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#corporate">Événements Corporate</a></li>
+                        <li><a href="services.html#wedding">Mariages</a></li>
+                        <li><a href="services.html#cultural">Événements Culturels</a></li>
+                        <li><a href="gallery.html">Galerie</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                        <li><i class="fas fa-phone"></i> +221 77 123 45 67</li>
+                        <li><i class="fas fa-envelope"></i> contact@eventpro.sn</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EventPro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Lightbox configuration
+        lightbox.option({
+            'resizeDuration': 200,
+            'wrapAround': true,
+            'fadeDuration': 300
+        });
+
+        // Gallery filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

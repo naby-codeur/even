@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez nos réalisations événementielles : mariages, corporate, culturel. Portfolio de nos plus beaux événements au Sénégal.">
+    <title>Événements - EventPro | Sénégal</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .events-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--color-bg);
+            border: 2px solid var(--color-gray-light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-weight: 600;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .event-item {
+            display: none;
+        }
+        .event-item.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-text">Event<span class="logo-accent">Pro</span></span>
+                    </a>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="events.html" class="active">Événements</a></li>
+                    <li><a href="gallery.html">Galerie</a></li>
+                    <li><a href="testimonials.html">Témoignages</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header section-padding" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: white; padding-top: 120px;">
+        <div class="container">
+            <h1 data-aos="fade-up">Nos Réalisations</h1>
+            <p data-aos="fade-up" data-aos-delay="200" style="font-size: 1.25rem; opacity: 0.9;">Découvrez nos plus beaux événements</p>
+        </div>
+    </section>
+
+    <!-- Events Filter -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="events-filter" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="corporate">Corporate</button>
+                <button class="filter-btn" data-filter="wedding">Mariages</button>
+                <button class="filter-btn" data-filter="cultural">Culturel</button>
+                <button class="filter-btn" data-filter="private">Privé</button>
+            </div>
+
+            <div class="events-grid">
+                <!-- Corporate Events -->
+                <div class="event-item active" data-category="corporate" data-aos="fade-up" data-aos-delay="100">
+                    <div class="event-card">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=800" alt="Événement Corporate" loading="lazy">
+                            <div class="event-overlay">
+                                <a href="gallery.html" class="btn btn-primary">Voir plus</a>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-category">Corporate</span>
+                            <h3>Lancement produit premium</h3>
+                            <p>Organisation complète d'un événement de lancement pour une marque internationale avec plus de 300 invités.</p>
+                            <div style="margin-top: 1rem; color: var(--color-gray); font-size: 0.9rem;">
+                                <i class="fas fa-calendar"></i> Mars 2024 | <i class="fas fa-map-marker-alt"></i> Dakar
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-item active" data-category="corporate" data-aos="fade-up" data-aos-delay="200">
+                    <div class="event-card">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800" alt="Séminaire" loading="lazy">
+                            <div class="event-overlay">
+                                <a href="gallery.html" class="btn btn-primary">Voir plus</a>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-category">Corporate</span>
+                            <h3>Séminaire d'entreprise</h3>
+                            <p>Organisation d'un séminaire de 2 jours pour une entreprise tech avec ateliers et networking.</p>
+                            <div style="margin-top: 1rem; color: var(--color-gray); font-size: 0.9rem;">
+                                <i class="fas fa-calendar"></i> Février 2024 | <i class="fas fa-map-marker-alt"></i> Saly
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wedding Events -->
+                <div class="event-item active" data-category="wedding" data-aos="fade-up" data-aos-delay="300">
+                    <div class="event-card">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800" alt="Mariage" loading="lazy">
+                            <div class="event-overlay">
+                                <a href="gallery.html" class="btn btn-primary">Voir plus</a>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-category">Mariage</span>
+                            <h3>Mariage élégant en bord de mer</h3>
+                            <p>Cérémonie de mariage de rêve avec décoration premium et coordination parfaite pour 200 invités.</p>
+                            <div style="margin-top: 1rem; color: var(--color-gray); font-size: 0.9rem;">
+                                <i class="fas fa-calendar"></i> Janvier 2024 | <i class="fas fa-map-marker-alt"></i> Dakar
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-item active" data-category="wedding" data-aos="fade-up" data-aos-delay="400">
+                    <div class="event-card">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800" alt="Mariage" loading="lazy">
+                            <div class="event-overlay">
+                                <a href="gallery.html" class="btn btn-primary">Voir plus</a>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-category">Mariage</span>
+                            <h3>Mariage traditionnel moderne</h3>
+                            <p>Fusion parfaite entre tradition sénégalaise et modernité pour une célébration inoubliable.</p>
+                            <div style="margin-top: 1rem; color: var(--color-gray); font-size: 0.9rem;">
+                                <i class="fas fa-calendar"></i> Décembre 2023 | <i class="fas fa-map-marker-alt"></i> Thiès
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cultural Events -->
+                <div class="event-item active" data-category="cultural" data-aos="fade-up" data-aos-delay="500">
+                    <div class="event-card">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800" alt="Festival" loading="lazy">
+                            <div class="event-overlay">
+                                <a href="gallery.html" class="btn btn-primary">Voir plus</a>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-category">Culturel</span>
+                            <h3>Festival de musique urbaine</h3>
+                            <p>Grand événement culturel rassemblant des milliers de spectateurs avec des artistes internationaux.</p>
+                            <div style="margin-top: 1rem; color: var(--color-gray); font-size: 0.9rem;">
+                                <i class="fas fa-calendar"></i> Novembre 2023 | <i class="fas fa-map-marker-alt"></i> Dakar
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-item active" data-category="cultural" data-aos="fade-up" data-aos-delay="600">
+                    <div class="event-card">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800" alt="Exposition" loading="lazy">
+                            <div class="event-overlay">
+                                <a href="gallery.html" class="btn btn-primary">Voir plus</a>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-category">Culturel</span>
+                            <h3>Vernissage d'exposition</h3>
+                            <p>Organisation d'un vernissage d'art contemporain avec scénographie artistique et cocktail.</p>
+                            <div style="margin-top: 1rem; color: var(--color-gray); font-size: 0.9rem;">
+                                <i class="fas fa-calendar"></i> Octobre 2023 | <i class="fas fa-map-marker-alt"></i> Dakar
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Private Events -->
+                <div class="event-item active" data-category="private" data-aos="fade-up" data-aos-delay="700">
+                    <div class="event-card">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800" alt="Anniversaire" loading="lazy">
+                            <div class="event-overlay">
+                                <a href="gallery.html" class="btn btn-primary">Voir plus</a>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-category">Privé</span>
+                            <h3>Anniversaire premium</h3>
+                            <p>Célébration d'anniversaire avec thème personnalisé, animation et décoration sur mesure.</p>
+                            <div style="margin-top: 1rem; color: var(--color-gray); font-size: 0.9rem;">
+                                <i class="fas fa-calendar"></i> Septembre 2023 | <i class="fas fa-map-marker-alt"></i> Dakar
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-item active" data-category="private" data-aos="fade-up" data-aos-delay="800">
+                    <div class="event-card">
+                        <div class="event-image">
+                            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800" alt="Fête" loading="lazy">
+                            <div class="event-overlay">
+                                <a href="gallery.html" class="btn btn-primary">Voir plus</a>
+                            </div>
+                        </div>
+                        <div class="event-content">
+                            <span class="event-category">Privé</span>
+                            <h3>Soirée de gala</h3>
+                            <p>Événement privé élégant avec dîner gastronomique et animation musicale pour 150 invités VIP.</p>
+                            <div style="margin-top: 1rem; color: var(--color-gray); font-size: 0.9rem;">
+                                <i class="fas fa-calendar"></i> Août 2023 | <i class="fas fa-map-marker-alt"></i> Dakar
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section-padding">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2>Créons votre événement inoubliable</h2>
+                <p>Inspirez-vous de nos réalisations et contactez-nous pour votre projet</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary btn-large">Demander un devis</a>
+                    <a href="gallery.html" class="btn btn-secondary btn-large">Voir la galerie</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>EventPro</h3>
+                    <p>Votre partenaire premium pour l'organisation d'événements exceptionnels au Sénégal.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">À propos</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="events.html">Événements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#corporate">Événements Corporate</a></li>
+                        <li><a href="services.html#wedding">Mariages</a></li>
+                        <li><a href="services.html#cultural">Événements Culturels</a></li>
+                        <li><a href="gallery.html">Galerie</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                        <li><i class="fas fa-phone"></i> +221 77 123 45 67</li>
+                        <li><i class="fas fa-envelope"></i> contact@eventpro.sn</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EventPro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active button
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter events
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.event-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.classList.add('active');
+                        item.style.display = 'block';
+                    } else {
+                        item.classList.remove('active');
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

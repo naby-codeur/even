@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blog EventPro - Conseils, actualités et tendances événementielles au Sénégal. Découvrez nos articles sur l'organisation d'événements.">
+    <title>Blog - EventPro | Sénégal</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .blog-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        .blog-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+        .blog-content {
+            padding: 2rem;
+        }
+        .blog-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--color-gray);
+        }
+        .blog-meta i {
+            color: var(--color-primary);
+            margin-right: 0.5rem;
+        }
+        .blog-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .blog-content h3 {
+            margin-bottom: 1rem;
+        }
+        .blog-content p {
+            color: var(--color-gray);
+            margin-bottom: 1.5rem;
+        }
+        .blog-link {
+            color: var(--color-primary);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .blog-link:hover {
+            gap: 1rem;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        .pagination-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--color-bg);
+            border: 2px solid var(--color-gray-light);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-weight: 600;
+        }
+        .pagination-btn:hover,
+        .pagination-btn.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-text">Event<span class="logo-accent">Pro</span></span>
+                    </a>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="events.html">Événements</a></li>
+                    <li><a href="gallery.html">Galerie</a></li>
+                    <li><a href="testimonials.html">Témoignages</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header section-padding" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: white; padding-top: 120px;">
+        <div class="container">
+            <h1 data-aos="fade-up">Blog & Actualités</h1>
+            <p data-aos="fade-up" data-aos-delay="200" style="font-size: 1.25rem; opacity: 0.9;">Conseils, tendances et actualités événementielles</p>
+        </div>
+    </section>
+
+    <!-- Blog Posts -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="blog-grid">
+                <article class="blog-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=800" alt="Article" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Conseils</span>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 15 Mars 2024</span>
+                            <span><i class="fas fa-user"></i> EventPro</span>
+                        </div>
+                        <h3>10 conseils pour organiser un événement réussi</h3>
+                        <p>Découvrez nos meilleurs conseils pour organiser un événement mémorable. De la planification à la réalisation, nous vous guidons à chaque étape.</p>
+                        <a href="#" class="blog-link">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800" alt="Article" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Tendances</span>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 10 Mars 2024</span>
+                            <span><i class="fas fa-user"></i> EventPro</span>
+                        </div>
+                        <h3>Les tendances événementielles 2024</h3>
+                        <p>Explorez les dernières tendances en matière d'organisation d'événements. Découvrez ce qui fait sensation cette année dans le secteur événementiel.</p>
+                        <a href="#" class="blog-link">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800" alt="Article" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Actualités</span>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 5 Mars 2024</span>
+                            <span><i class="fas fa-user"></i> EventPro</span>
+                        </div>
+                        <h3>Événementiel au Sénégal : perspectives 2024</h3>
+                        <p>Analyse du marché événementiel sénégalais et des opportunités qui s'offrent aux organisateurs et aux clients cette année.</p>
+                        <a href="#" class="blog-link">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800" alt="Article" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Conseils</span>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 28 Février 2024</span>
+                            <span><i class="fas fa-user"></i> EventPro</span>
+                        </div>
+                        <h3>Comment choisir le bon traiteur pour votre événement</h3>
+                        <p>Guide complet pour sélectionner le traiteur idéal qui correspond à vos besoins et à votre budget pour votre événement.</p>
+                        <a href="#" class="blog-link">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800" alt="Article" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Tendances</span>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 20 Février 2024</span>
+                            <span><i class="fas fa-user"></i> EventPro</span>
+                        </div>
+                        <h3>Décoration événementielle : les couleurs de la saison</h3>
+                        <p>Découvrez les palettes de couleurs tendance pour vos événements et comment les intégrer harmonieusement dans votre décoration.</p>
+                        <a href="#" class="blog-link">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="blog-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800" alt="Article" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Actualités</span>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-calendar"></i> 15 Février 2024</span>
+                            <span><i class="fas fa-user"></i> EventPro</span>
+                        </div>
+                        <h3>Événements durables : l'engagement écologique</h3>
+                        <p>Comment organiser des événements éco-responsables sans compromettre la qualité et l'expérience des participants.</p>
+                        <a href="#" class="blog-link">Lire la suite <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" data-aos="fade-up">
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section-padding" style="background: var(--color-bg);">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Restez informé</h2>
+                <p class="section-description">Abonnez-vous à notre newsletter pour recevoir nos derniers articles et conseils</p>
+            </div>
+            <div style="max-width: 600px; margin: 2rem auto;" data-aos="fade-up" data-aos-delay="200">
+                <form style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <input type="email" placeholder="Votre adresse email" required style="flex: 1; min-width: 250px; padding: 1rem; border: 2px solid var(--color-gray-light); border-radius: 50px; font-family: var(--font-body);">
+                    <button type="submit" class="btn btn-primary">S'abonner</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>EventPro</h3>
+                    <p>Votre partenaire premium pour l'organisation d'événements exceptionnels au Sénégal.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="about.html">À propos</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="events.html">Événements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#corporate">Événements Corporate</a></li>
+                        <li><a href="services.html#wedding">Mariages</a></li>
+                        <li><a href="services.html#cultural">Événements Culturels</a></li>
+                        <li><a href="gallery.html">Galerie</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                        <li><i class="fas fa-phone"></i> +221 77 123 45 67</li>
+                        <li><i class="fas fa-envelope"></i> contact@eventpro.sn</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EventPro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
